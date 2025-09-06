@@ -41,7 +41,7 @@ def main():
         for ast in asteroids:
             for bullet in shots:
                 if ast.collision_check(bullet):
-                    ast.kill()
+                    ast.split()
                     bullet.kill()
 
         for d in drawable:
