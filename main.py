@@ -38,6 +38,12 @@ def main():
                 print("Game over!")
                 exit(0)
 
+        for ast in asteroids:
+            for bullet in shots:
+                if ast.collision_check(bullet):
+                    ast.kill()
+                    bullet.kill()
+
         for d in drawable:
             d.draw(screen)
         pygame.display.flip()
