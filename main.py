@@ -1,15 +1,23 @@
 import pygame
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT
+from constants import SCREEN_WIDTH, SCREEN_HEIGHT, SCORE_COLOR, SCORE_POS
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from shot import Shot
 from typing import Any
+from game_stats import update_score
 
 
 def main():
     pygame.init()
+    pygame.font.init()
+    font = pygame.font.SysFont("arial", 36)
+
+    text_surface = font.render("0", True, SCORE_COLOR)
+    text_rect = text_surface.get_rect(topright=SCORE_POS)
+
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    screen.blit(text_surface, text_rect)
     clock = pygame.time.Clock()
     dt = 0.0
 
@@ -26,6 +34,8 @@ def main():
     player = Player(x=SCREEN_WIDTH / 2, y=SCREEN_HEIGHT / 2)
     _asteroidfield = AsteroidField()
 
+    score: int = 0
+
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -37,16 +47,21 @@ def main():
         for ast in asteroids:
             if ast.collision_check(player):
                 print("Game over!")
-                exit(0)
+                return
 
-        for ast in asteroids:
             for bullet in shots:
                 if ast.collision_check(bullet):
+                    score = update_score(score, ast.kind)
+                    text_surface = font.render(f"{score}", True, SCORE_COLOR)
+                    text_rect = text_surface.get_rect(topright=SCORE_POS)
                     ast.split()
                     bullet.kill()
 
         for d in drawable:
             d.draw(screen)
+
+        screen.blit(text_surface, text_rect)
+
         pygame.display.flip()
 
         dt = clock.tick(60) / 1000

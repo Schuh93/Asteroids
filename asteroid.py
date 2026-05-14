@@ -6,8 +6,13 @@ from typing import override
 
 
 class Asteroid(CircleShape):
+    kind: int
+
     def __init__(self, x: float, y: float, radius: float):
         super().__init__(x, y, radius)
+        self.kind = round(self.radius / ASTEROID_MIN_RADIUS)
+        if self.kind not in [1, 2, 3]:
+            self.kind = 1
 
     @override
     def draw(self, screen: pygame.Surface):

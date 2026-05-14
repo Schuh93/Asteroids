@@ -15,3 +15,11 @@ PLAYER_SHOOT_SPEED: Final = 500
 PLAYER_SHOOT_COOLDOWN: Final = 0.3
 
 SHOT_RADIUS: Final = 5
+
+SCORE_MAP: Final[dict[int, int]] = {
+    1: 5,  # Small
+    2: 3,  # Medium
+    3: 1,  # Large
+}
+SCORE_COLOR: Final = (102, 255, 178)
+SCORE_POS: Final = (SCREEN_WIDTH - 20, 20)
