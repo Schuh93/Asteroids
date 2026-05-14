@@ -1,4 +1,5 @@
 from typing import Final
+from enum import Enum
 
 SCREEN_WIDTH: Final = 1280
 SCREEN_HEIGHT: Final = 720
@@ -23,3 +24,8 @@ SCORE_MAP: Final[dict[int, int]] = {
 }
 SCORE_COLOR: Final = (102, 255, 178)
 SCORE_POS: Final = (SCREEN_WIDTH - 20, 20)
+
+GAME_STATE = Enum("game_state", ["GAME", "GAMEOVER"])
+
+GAME_OVER_COLOR: Final = (255, 255, 255)
+GAME_OVER_POS: Final = (SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
